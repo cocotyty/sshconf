@@ -125,10 +125,14 @@ func (ctx *parseContext) handleLine(key, value string) error {
 
 	default:
 		if ctx.currentHost == nil {
-			return fmt.Errorf("option '%s' outside of Host block", key)
-		}
-		if err := setOption(&ctx.currentHost.Config, key, value); err != nil {
-			return fmt.Errorf("error setting option '%s': %w", key, err)
+			// Global option (before any Host block)
+			if err := setOption(&ctx.config.GlobalOptions, key, value); err != nil {
+				return fmt.Errorf("error setting global option '%s': %w", key, err)
+			}
+		} else {
+			if err := setOption(&ctx.currentHost.Config, key, value); err != nil {
+				return fmt.Errorf("error setting option '%s': %w", key, err)
+			}
 		}
 	}
 	return nil

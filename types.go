@@ -42,7 +42,8 @@ func (t Tristate) String() string {
 }
 
 type Config struct {
-	Hosts []HostConfig
+	Hosts         []HostConfig
+	GlobalOptions SSHOptions
 }
 
 type HostConfig struct {
